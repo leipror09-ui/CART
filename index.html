@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mi Amor ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Poppins', sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+overflow-x:hidden;
+}
+
+section{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:30px;
+}
+
+h1{
+font-size:55px;
+color:white;
+margin-bottom:30px;
+text-shadow:2px 2px 8px rgba(0,0,0,.2);
+}
+
+button{
+padding:15px 40px;
+margin:10px;
+font-size:20px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+background:white;
+color:#ff4d6d;
+font-weight:bold;
+transition:.3s;
+box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+
+button:hover{
+transform:scale(1.08);
+background:#ff4d6d;
+color:white;
+}
+
+.oculto{
+display:none;
+}
+
+.collage{
+display:grid;
+grid-template-columns:repeat(2,250px);
+gap:15px;
+margin-bottom:25px;
+}
+
+.collage img{
+width:250px;
+height:250px;
+object-fit:cover;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.25);
+transition:.4s;
+}
+
+.collage img:hover{
+transform:scale(1.04);
+}
+
+.carta{
+max-width:850px;
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.25);
+line-height:1.9;
+font-size:20px;
+color:#444;
+animation:aparecer 1.2s;
+}
+
+.carta h2{
+text-align:center;
+color:#ff4d6d;
+margin-bottom:25px;
+font-size:40px;
+}
+
+@keyframes aparecer{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.corazon{
+position:fixed;
+top:-20px;
+color:#ff4d6d;
+font-size:20px;
+animation:caer linear infinite;
+}
+
+@keyframes caer{
+0%{
+transform:translateY(-20px) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<section id="inicio">
+
+<h1>¿Me amas? ❤️</h1>
+
+<div>
+<button onclick="mostrarCollage()">Sí</button>
+<button onclick="mostrarCollage()">Sí</button>
+</div>
+
+</section>
+
+<section id="collage" class="oculto">
+
+<div class="collage">
+
+<img src="foto.jpg">
+<img src="foto.jpg">
+<img src="foto.jpg">
+<img src="foto.jpg">
+
+</div>
+
+<button onclick="mostrarCarta()">Ir a la carta 💌</button>
+
+</section>
+
+<section id="carta" class="oculto">
+
+<div class="carta">
+
+<h2>Para mi amor Pilyyy ❤️</h2>
+
+<p>
+
+Quería escribirte esta carta porque lo que siento por ti es demasiado grande y necesitaba decírtelo con todo mi corazón.
+
+<br><br>
+
+Hace solo un mes que entraste en mi vida, pero parece que te conozco de siempre y desde ese día todo es mucho mejor.
+
+Eres la persona más maravillosa del mundo entero y me siento la persona más feliz por haberte conocido.
+
+<br><br>
+
+Me encanta absolutamente todo de ti.
+
+Me fascina tu forma de ser y la manera en la que te ríes cuando estamos juntos.
+
+No tienes idea de la paz tan bonita que me das cuando hablo contigo o cuando me miras a los ojos.
+
+Eres la niña más hermosa que he visto y para mí no existe nadie igual a ti.
+
+<br><br>
+
+Pienso en ti desde que me levanto hasta que me duermo y cada pequeño detalle tuyo me enamora un poco más.
+
+Eres mi primer amor y le das un color único a mis días.
+
+Estar a tu lado se siente increíble y con solo tenerte cerca todo se vuelve perfecto.
+
+<br><br>
+
+Solo quería que supieras lo importante que eres para mí y lo mucho que me fascinas.
+
+Eres lo más bonito que me ha pasado y mi lugar favorito siempre va a ser a tu lado.
+
+<br><br>
+
+<b>Te amo con todo mi corazón. ❤️</b>
+
+</p>
+
+</div>
+
+</section>
+
+<script>
+
+function mostrarCollage(){
+document.getElementById("inicio").classList.add("oculto");
+document.getElementById("collage").classList.remove("oculto");
+}
+
+function mostrarCarta(){
+document.getElementById("collage").classList.add("oculto");
+document.getElementById("carta").classList.remove("oculto");
+}
+
+function crearCorazon(){
+
+const corazon=document.createElement("div");
+
+corazon.classList.add("corazon");
+
+corazon.innerHTML="❤️";
+
+corazon.style.left=Math.random()*100+"vw";
+
+corazon.style.animationDuration=(3+Math.random()*4)+"s";
+
+corazon.style.fontSize=(15+Math.random()*20)+"px";
+
+document.body.appendChild(corazon);
+
+setTimeout(()=>{
+corazon.remove();
+},7000);
+
+}
+
+setInterval(crearCorazon,250);
+
+</script>
+
+</body>
+</html>
